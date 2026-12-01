@@ -108,3 +108,8 @@ undim <- function(x){
     dim(x) <- NULL
     x
 }
+
+##' @export
+toInterval <- function(x,a,b,d=1){
+    (b-a) / (1 + exp(-d * x)) + a
+}
