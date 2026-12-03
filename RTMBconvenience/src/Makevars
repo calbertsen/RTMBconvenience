@@ -1,6 +1,6 @@
 PKG_CPPFLAGS = -DTMB_MAX_ORDER=4
 SRC_FILES = $(wildcard *.cpp)
-OBJECTS = RcppExports.o $(SRC_FILES:.cpp=.o)
+OBJECTS = RcppExports.o $(filter-out RcppExports.o,$(SRC_FILES:.cpp=.o))
 all: $(SHLIB)
 
 RcppExports.o: RcppExports.cpp
